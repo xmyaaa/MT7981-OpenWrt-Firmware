@@ -17,7 +17,7 @@
 # 在 feeds update 之前运行（工作目录：openwrt 源码根目录）
 # 环境变量 PASSWALL_REF / PASSWALL_PACKAGES_REF 可填提交号或标签，用来固定 feeds 版本（留空 = 最新）
 echo '添加Passwall依赖feeds'
-sed -i '1 i src-git-full passwall https://github.com/xiaorouji/openwrt-passwall-packages;main' feeds.conf.default
+#sed -i '1 i src-git-full passwall https://github.com/xiaorouji/openwrt-passwall-packages;main' feeds.conf.default
 echo 'src-git passwall_packages https://github.com/xiaorouji/openwrt-passwall.git' >>feeds.conf.default
 echo 'src-git passwall_packages https://github.com/xiaorouji/openwrt-passwall-packages.git' >>feeds.conf.default
 echo '=========Add passwall feeds source OK!========='
