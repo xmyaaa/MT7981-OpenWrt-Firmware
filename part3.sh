@@ -14,9 +14,10 @@
 #See the License for the specific language governing permissions and
 #limitations under the License.
 
+# 在 feeds install 和 .config 就位之后运行（工作目录：openwrt 源码根目录）
 echo '修改主机名'
-sed -i "s/hostname='ImmortalWrt'/hostname='RAX3000M'/g" package/base-files/files/bin/config_generate
-cat package/base-files/files/bin/config_generate |grep hostname=
+#sed -i "s/hostname='ImmortalWrt'/hostname='RAX3000M'/g" package/base-files/files/bin/config_generate
+#cat package/base-files/files/bin/config_generate |grep hostname=
 echo '=========Alert hostname OK!========='
 
 echo '修改默认IP'
