@@ -35,3 +35,8 @@ echo '修改Passwall检测规则'
 #sed -i 's/socket" "iptables-mod-//g' feeds/luci/applications/luci-app-passwall/root/usr/share/passwall/app.sh
 echo '=========ALTER passwall denpendcies check OK!========='
 
+echo '>>> Replace Rust with 1.94.x >>>'
+rm -rf feeds/packages/lang/rust
+git clone -b 1.95.x --single-branch --depth 1 https://github.com/yangxu52/openwrt-rust-backports feeds/packages/lang/rust
+./scripts/feeds update -i packages
+echo '<<< Completed Replace Rust 1.94.x <<<'
