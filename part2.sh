@@ -21,7 +21,7 @@ echo '=========Replace luci theme argon OK!========='
 
 echo '替换golang到1.27.x'
 rm -rf feeds/packages/lang/golang
-git clone -b 22.x --single-branch https://github.com/sbwml/packages_lang_golang feeds/packages/lang/golang
+git clone -b 27.x --single-branch https://github.com/sbwml/packages_lang_golang feeds/packages/lang/golang
 echo '=========Replace golang OK!========='
 
 echo '替换Passwall软件'
