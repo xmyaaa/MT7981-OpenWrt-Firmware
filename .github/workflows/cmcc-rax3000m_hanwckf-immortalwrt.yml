@@ -71,7 +71,7 @@ jobs:
         uses: stupidloud/cachewrtbuild@main
         with:
           ccache: 'true'
-          mixkey: 'mt7981'
+          mixkey: 'mt7981-mtwifi-cal-v2'
           prefix: ${{ github.workspace }}/openwrt
 
       - name: 加载自定义feeds文件
