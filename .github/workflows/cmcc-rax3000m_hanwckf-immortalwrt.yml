@@ -96,16 +96,40 @@ jobs:
           make download -j8
           find dl -size -1024c -exec ls -l {} \;
           find dl -size -1024c -exec rm -f {} \;
+
+      # ========== 【新增开始：MT_WiFi驱动专项诊断步骤】 ==========
+      - name: MT_WiFi驱动单独编译诊断
+        id: mt_wifi_diag
+        run: |
+          cd openwrt
+          echo "===== 1. 源码根目录结构校验 ====="
+          ls -la
+          echo ""
+          echo "===== 2. mt_wifi 驱动包目录详情 ====="
+          if [ -d package/mtk/drivers/mt_wifi ]; then
+            ls -la package/mtk/drivers/mt_wifi/
+          else
+            echo "ERROR: package/mtk/drivers/mt_wifi 目录不存在"
+          fi
+          echo ""
+          echo "===== 3. target 平台 mt_wifi 相关文件 ====="
+          find target/linux -name "*mt_wifi*" -type f 2>&1 || echo "target 下未检索到 mt_wifi 相关文件"
+          echo ""
+          echo "===== 4. 单线程详细编译 mt_wifi 驱动 ====="
+          set +e
+          make package/mtk/drivers/mt_wifi/compile V=s -j1 > ../mt_wifi_build.log 2>&1
+          BUILD_RET=$?
+          echo "===== 5. 编译返回码：$BUILD_RET ====="
+          echo "MT_WIFI_RET=$BUILD_RET" >> $GITHUB_ENV
+          echo "诊断日志已输出至工作区根目录 mt_wifi_build.log"
+      # ========== 【新增结束：MT_WiFi驱动专项诊断步骤】 ==========
+
       - name: 编译固件
         id: compile
         run: |
           cd openwrt
-          echo -e "单线程详细编译模式，用于定位 mt_wifi 驱动错误"
-          # 抑制高版本GCC将警告判定为错误，适配MTK闭源WiFi驱动
-          export KCFLAGS="-Wno-error"
-          export KBUILD_CFLAGS="-Wno-error"
-          # 单线程+最高详细度输出，确保错误上下文完整
-          make -j1 V=s
+          echo -e "$(nproc) thread compile"
+          make -j$(nproc) || make -j1 || make -j1 V=s
           echo "STATUS=success" >> "$GITHUB_OUTPUT"
           grep '^CONFIG_TARGET.*DEVICE.*=y' .config | sed -r 's/.*DEVICE_(.*)=y/\1/' > DEVICE_NAME
           [ -s DEVICE_NAME ] && echo "DEVICE_NAME=_$(cat DEVICE_NAME)" >> $GITHUB_ENV
@@ -113,6 +137,16 @@ jobs:
       - name: 核对空间占用
         if: (!cancelled())
         run: df -hT
+
+      # ========== 【新增开始：上传MT_WiFi诊断日志】 ==========
+      - name: 上传MT_WiFi编译诊断日志
+        uses: actions/upload-artifact@main
+        if: always()
+        with:
+          name: mt_wifi_build_diagnostic_log
+          path: mt_wifi_build.log
+      # ========== 【新增结束：上传MT_WiFi诊断日志】 ==========
+
       - name: 上传bin目录
         uses: actions/upload-artifact@main
         if: steps.compile.outputs.STATUS == 'success' && env.UPLOAD_BIN_DIR == 'true'
