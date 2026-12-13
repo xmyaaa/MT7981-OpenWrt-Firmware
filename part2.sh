@@ -14,6 +14,8 @@
 #See the License for the specific language governing permissions and
 #limitations under the License.
 
+set -euo pipefail
+
 echo '替换jerrykuku的luci argon主题'
 # rm -rf feeds/luci/themes/luci-theme-argon
 # git clone -b master --single-branch https://github.com/jerrykuku/luci-theme-argon feeds/luci/themes/luci-theme-argon
@@ -25,10 +27,14 @@ git clone --depth=1 -b 26.x --single-branch https://github.com/sbwml/packages_la
 echo '=========Replace golang OK!========='
 
 echo '替换Passwall软件'
+pw_tmp="$(mktemp -d)"
+trap 'rm -rf "$pw_tmp"' EXIT
+git clone --depth=1 -b main --single-branch https://github.com/Openwrt-Passwall/openwrt-passwall "$pw_tmp/openwrt-passwall"
+test -d "$pw_tmp/openwrt-passwall/luci-app-passwall"
 rm -rf feeds/luci/applications/luci-app-passwall
-git clone --depth=1 -b main --single-branch https://github.com/Openwrt-Passwall/openwrt-passwall /tmp/pw_luci
-cp -rf /tmp/pw_luci/luci-app-passwall feeds/luci/applications/
-rm -rf /tmp/pw_luci
+cp -a "$pw_tmp/openwrt-passwall/luci-app-passwall" feeds/luci/applications/
+rm -rf "$pw_tmp"
+trap - EXIT
 echo '=========Replace passwall source OK!========='
 
 echo '修改Passwall检测规则'
