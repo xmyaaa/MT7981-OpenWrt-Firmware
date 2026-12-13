@@ -20,9 +20,10 @@ echo '修改主机名'
 #cat package/base-files/files/bin/config_generate |grep hostname=
 echo '=========Alert hostname OK!========='
 
-echo '修改默认IP'
+#!/bin/bash
+
+echo '修改路由器默认后台 IP 为 192.168.10.1'
 sed -i 's/ipad=${ipaddr:-"192.168.1.1"}/ipad=${ipaddr:-"192.168.10.1"}/g' package/base-files/files/bin/config_generate
 sed -i 's/addr_offset=2/addr_offset=8/g' package/base-files/files/bin/config_generate
-sed -i 's/${ipaddr:-"192.168.$((addr_offset++)).1"}/${ipaddr:-"192.168.$((addr_offset++)).1"}/g' package/base-files/files/bin/config_generate
-cat package/base-files/files/bin/config_generate |grep hostname=
+grep '192.168.' package/base-files/files/bin/config_generate
 echo '=========Alert Default IP OK!========='
