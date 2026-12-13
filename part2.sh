@@ -41,6 +41,6 @@ git clone -b 1.95.x --single-branch --depth 1 https://github.com/yangxu52/openwr
 ./scripts/feeds update -i packages
 echo '<<< Completed Replace Rust 1.94.x <<<'
 
-set -euo pipefail
-CONFIG_GENERATE="package/base-files/files/bin/config_generate"
-MTWIFI_SH="package/mtk/applications/mtwifi-cfg/files/mtwifi.sh"
+# set -euo pipefail
+# CONFIG_GENERATE="package/base-files/files/bin/config_generate"
+# MTWIFI_SH="package/mtk/applications/mtwifi-cfg/files/mtwifi.sh"
