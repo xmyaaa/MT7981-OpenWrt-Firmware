@@ -41,10 +41,13 @@ env:
 jobs:
   build:
     runs-on: ubuntu-22.04
+    permissions:
+      actions: write
+      contents: write
 
     steps:
       - name: 签出工作区
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: 初始化编译环境
         env:
@@ -125,7 +128,7 @@ jobs:
         run: df -hT
 
       - name: 上传bin目录
-        uses: actions/upload-artifact@main
+        uses: actions/upload-artifact@v7
         if: steps.compile.outputs.STATUS == 'success' && env.UPLOAD_BIN_DIR == 'true'
         with:
           name: Immortalwrt_bin${{ env.DEVICE_NAME }}${{ env.FILE_DATE }}
@@ -142,7 +145,7 @@ jobs:
           echo "STATUS=success" >> "$GITHUB_OUTPUT"
 
       - name: 上传固件目录
-        uses: actions/upload-artifact@main
+        uses: actions/upload-artifact@v7
         if: steps.organize.outputs.STATUS == 'success' && !cancelled()
         with:
           name: Immortalwrt_firmware${{ env.DEVICE_NAME }}${{ env.FILE_DATE }}
@@ -157,8 +160,8 @@ jobs:
           echo "STATUS=success" >> "$GITHUB_OUTPUT"
 
       - name: 发布到Release
-        uses: softprops/action-gh-release@v1
-        if: steps.tag.outputs.STATUS == 'success' && !cancelled()
+        uses: softprops/action-gh-release@v2
+        if: steps.organize.outputs.STATUS == 'success' && steps.tag.outputs.STATUS == 'success' && !cancelled()
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:

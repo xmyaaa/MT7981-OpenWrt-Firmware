@@ -21,12 +21,12 @@ echo '=========Replace luci theme argon OK!========='
 
 echo '替换golang到1.27.x'
 rm -rf feeds/packages/lang/golang
-git clone --depth=1 -b 27.x https://github.com feeds/packages/lang/golang
+git clone --depth=1 -b 26.x --single-branch https://github.com/sbwml/packages_lang_golang feeds/packages/lang/golang
 echo '=========Replace golang OK!========='
 
 echo '替换Passwall软件'
 rm -rf feeds/luci/applications/luci-app-passwall
-git clone --depth=1 -b main https://github.com /tmp/pw_luci
+git clone --depth=1 -b main --single-branch https://github.com/Openwrt-Passwall/openwrt-passwall /tmp/pw_luci
 cp -rf /tmp/pw_luci/luci-app-passwall feeds/luci/applications/
 rm -rf /tmp/pw_luci
 echo '=========Replace passwall source OK!========='
@@ -37,7 +37,7 @@ echo '=========ALTER passwall denpendcies check OK!========='
 
 echo '升级 Rust 语言环境到 1.95.x'
 rm -rf feeds/packages/lang/rust
-git clone --depth=1 -b 1.95.x https://github.com feeds/packages/lang/rust
+git clone --depth=1 -b 1.95.x --single-branch https://github.com/yangxu52/openwrt-rust-backports feeds/packages/lang/rust
 echo '<<< Completed Replace Rust 1.95.x <<<'
 
 echo '刷新本地软件源索引'

@@ -39,7 +39,7 @@ jobs:
 
     steps:
       - name: "Source: Checkout"
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: "Profile: Load"
         shell: bash
