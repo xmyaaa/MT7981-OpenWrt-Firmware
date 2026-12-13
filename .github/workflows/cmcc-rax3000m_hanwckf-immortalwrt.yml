@@ -97,7 +97,7 @@ jobs:
           find dl -size -1024c -exec ls -l {} \;
           find dl -size -1024c -exec rm -f {} \;
 
-      # ========== 【新增开始：MT_WiFi驱动专项诊断步骤】 ==========
+      # ========== 【新增：MT_WiFi驱动专项诊断】 ==========
       - name: MT_WiFi驱动单独编译诊断
         id: mt_wifi_diag
         run: |
@@ -122,7 +122,14 @@ jobs:
           echo "===== 5. 编译返回码：$BUILD_RET ====="
           echo "MT_WIFI_RET=$BUILD_RET" >> $GITHUB_ENV
           echo "诊断日志已输出至工作区根目录 mt_wifi_build.log"
-      # ========== 【新增结束：MT_WiFi驱动专项诊断步骤】 ==========
+
+      # ========== 【调整位置：紧跟诊断步骤，编译完立刻上传】 ==========
+      - name: 上传MT_WiFi编译诊断日志
+        uses: actions/upload-artifact@main
+        if: always()
+        with:
+          name: mt_wifi_build_diagnostic_log
+          path: mt_wifi_build.log
 
       - name: 编译固件
         id: compile
@@ -137,15 +144,6 @@ jobs:
       - name: 核对空间占用
         if: (!cancelled())
         run: df -hT
-
-      # ========== 【新增开始：上传MT_WiFi诊断日志】 ==========
-      - name: 上传MT_WiFi编译诊断日志
-        uses: actions/upload-artifact@main
-        if: always()
-        with:
-          name: mt_wifi_build_diagnostic_log
-          path: mt_wifi_build.log
-      # ========== 【新增结束：上传MT_WiFi诊断日志】 ==========
 
       - name: 上传bin目录
         uses: actions/upload-artifact@main
