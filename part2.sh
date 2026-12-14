@@ -51,5 +51,4 @@ echo '刷新本地软件源索引'
 ./scripts/feeds update -i luci
 
 # set -euo pipefail
-# CONFIG_GENERATE="package/base-files/files/bin/config_generate"
-# MTWIFI_SH="package/mtk/applications/mtwifi-cfg/files/mtwifi.sh"
+
